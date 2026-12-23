@@ -1,0 +1,12 @@
+AERO reconnect and ARM UI fixes
+
+Changes in src/App.tsx:
+- Default WebSocket URL is ws://192.168.4.1:81/ (matches ESP32 port 81).
+- Centered left joystick now sends throttle 0, not 0.5.
+- Sends control heartbeat every 100 ms while connected, including neutral controls.
+- ARM button changes UI to ARMED immediately after sending the request; this is a local requested state, not proof of firmware acceptance. The ESP32 must enforce safety and motor shutdown independently.
+- Ignores stale close events from previous WebSocket connections.
+
+Workflow enables Android cleartext traffic for the local ws:// ESP32 connection.
+
+IMPORTANT: This app change does not add flight stabilization or validate motor power. Keep propellers removed for bench tests.
